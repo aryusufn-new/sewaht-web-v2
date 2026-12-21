@@ -110,23 +110,44 @@
     </div>
 </section>
 
-{{-- Cocok Untuk Berbagai Acara --}}
+{{-- Cocok Untuk Berbagai Acara + Social Proof --}}
 <section class="relative border-b border-slate-200 bg-gradient-to-r from-indigo-50 via-white to-violet-50">
-    <div class="mx-auto grid max-w-6xl gap-4 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-        @foreach([
-            ['EO & Konser', 'Koordinasi panggung, FOH, & kru lapangan'],
-            ['Wedding Organizer', 'Unit slim rapi & intercom full-duplex'],
-            ['Kampus & Sekolah', 'Hemat untuk panitia lomba & event osis'],
-            ['Security & Proyek', 'Sinyal stabil untuk area outdoor luas'],
-        ] as $use)
-            <div class="flex items-start gap-3 rounded-2xl border border-indigo-100 bg-white/90 p-4 shadow-sm backdrop-blur">
-                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-xs font-extrabold text-white shadow-sm">✓</span>
-                <div>
-                    <div class="text-sm font-bold text-slate-900">{{ $use[0] }}</div>
-                    <div class="text-xs text-slate-500">{{ $use[1] }}</div>
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach([
+                ['100+', 'Event Tersupport', 'Konser, kampus, lomba, hingga wedding'],
+                ['2023', 'Berdiri di Kediri', 'Berpengalaman melayani Kediri Raya'],
+                ['< 1 Mnt', 'Booking Real-Time', 'Cek stok & pesan mandiri dari HP'],
+                ['4.9 ★', 'Rating Pelanggan', 'Unit bersih, baterai sehat & siap pakai'],
+            ] as $stat)
+                <div class="flex items-center gap-3.5 rounded-2xl border border-indigo-100 bg-white/90 p-4 shadow-sm backdrop-blur">
+                    <div class="flex h-12 min-w-[68px] shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 px-2 text-sm font-extrabold text-white shadow-sm">
+                        {{ $stat[0] }}
+                    </div>
+                    <div>
+                        <div class="text-sm font-extrabold text-slate-900">{{ $stat[1] }}</div>
+                        <div class="text-xs text-slate-500">{{ $stat[2] }}</div>
+                    </div>
                 </div>
-            </div>
-        @endforeach
+            @endforeach
+        </div>
+
+        <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            @foreach([
+                ['EO & Konser', 'Koordinasi panggung, FOH, & kru lapangan'],
+                ['Wedding Organizer', 'Unit slim rapi & intercom full-duplex'],
+                ['Kampus & Sekolah', 'Hemat untuk panitia lomba & event osis'],
+                ['Security & Proyek', 'Sinyal stabil untuk area outdoor luas'],
+            ] as $use)
+                <div class="flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-white/70 px-3.5 py-3">
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-emerald-100 text-[11px] font-extrabold text-emerald-700">✓</span>
+                    <div>
+                        <div class="text-xs font-bold text-slate-900">{{ $use[0] }}</div>
+                        <div class="text-[11px] text-slate-500">{{ $use[1] }}</div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
     </div>
 </section>
 
@@ -237,6 +258,63 @@
     </div>
 </section>
 @endif
+
+{{-- Testimoni & Area Layanan Kediri Raya --}}
+<section class="relative overflow-hidden border-t border-slate-200 bg-gradient-to-br from-indigo-50/60 via-white to-emerald-50/40 py-16">
+    <div class="bg-dots-light pointer-events-none absolute inset-0 opacity-50"></div>
+    <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+                <p class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">Ulasan Pelanggan</p>
+                <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Kata Mereka yang Sudah Menyewa</h2>
+            </div>
+            @if($settings->gmaps_review_url)
+                <a href="{{ $settings->gmaps_review_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2 text-xs font-bold text-amber-800 shadow-sm transition hover:bg-amber-100">
+                    <span>★ Beri Ulasan di Google Maps</span>
+                </a>
+            @endif
+        </div>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+            @foreach([
+                ['Rizky Pratama', 'Panitia Event Kampus', 'Booking online-nya praktis banget, tinggal pilih tanggal langsung kelihatan stok & total biayanya. Unit bersih dan baterai awet sampai acara selesai.'],
+                ['Nadia Ayu', 'Wedding Organizer Kediri', 'Sering sewa KD-C1 dan intercom Hollyland di sini. Suara jernih, nggak ribet pencet PTT pas koordinasi akad dan resepsi.'],
+                ['Hendra Wijaya', 'Tim Keamanan / EO', 'Sewa 2 hari otomatis free charger, sangat membantu untuk acara outdoor. Admin responsif dan pengambilan di Mojoroto gampang dijangkau.'],
+            ] as $rev)
+                <div class="flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-md shadow-slate-200/50 backdrop-blur">
+                    <div>
+                        <div class="text-sm tracking-wide text-amber-400">★★★★★</div>
+                        <p class="mt-3 text-sm leading-relaxed text-slate-700">"{{ $rev[2] }}"</p>
+                    </div>
+                    <div class="mt-4 border-t border-slate-100 pt-3">
+                        <div class="text-sm font-extrabold text-slate-900">{{ $rev[0] }}</div>
+                        <div class="text-xs font-medium text-indigo-600">{{ $rev[1] }}</div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        {{-- Area Layanan (Local SEO) --}}
+        <div class="mt-12 rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur sm:p-8">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <p class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">Area Layanan</p>
+                    <h3 class="mt-0.5 text-lg font-extrabold text-slate-900">Melayani Kota, Kabupaten &amp; Karesidenan Kediri</h3>
+                </div>
+                <span class="text-xs font-medium text-slate-500">Pengambilan langsung di Mojoroto, Kota Kediri</span>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
+                @foreach([
+                    'Kota Kediri', 'Mojoroto', 'Pesantren', 'Ngasem', 'Gampengrejo',
+                    'Pare / Kampung Inggris', 'Wates', 'Kras', 'Banyakan', 'Semen',
+                    'Nganjuk', 'Tulungagung', 'Blitar',
+                ] as $area)
+                    <span class="rounded-full border border-indigo-100 bg-indigo-50/70 px-3.5 py-1.5 text-xs font-semibold text-indigo-800">{{ $area }}</span>
+                @endforeach
+            </div>
+        </div>
+    </div>
+</section>
 
 {{-- FAQ (Soft Layered Gradient) --}}
 @if($faqs->isNotEmpty())
