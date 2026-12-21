@@ -28,6 +28,24 @@
             },
         };
     </script>
+    <style>
+        .bg-grid-dark {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        .bg-grid-light {
+            background-image:
+                linear-gradient(to right, rgba(79, 70, 229, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(79, 70, 229, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .bg-dots-light {
+            background-image: radial-gradient(rgba(79, 70, 229, 0.14) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+    </style>
     @stack('head')
 </head>
 <body class="bg-slate-50 font-sans text-slate-900 antialiased selection:bg-indigo-600 selection:text-white">
