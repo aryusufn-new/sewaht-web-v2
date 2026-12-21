@@ -165,9 +165,24 @@
             <a href="{{ $settings->booking_url }}" class="text-sm font-bold text-indigo-600 hover:underline">Lihat ketersediaan real-time &rarr;</a>
         </div>
 
-        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-6 flex flex-wrap gap-2" id="unit-filters">
+            @foreach([
+                ['all', 'Semua Unit'],
+                ['ht', 'Handy Talky (HT)'],
+                ['intercom', 'Wireless Intercom'],
+                ['aksesoris', 'Aksesoris'],
+            ] as $i => $cat)
+                <button type="button"
+                        data-filter="{{ $cat[0] }}"
+                        class="unit-filter-btn rounded-full px-4 py-2 text-xs font-bold transition {{ $i === 0 ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/25' : 'border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600' }}">
+                    {{ $cat[1] }}
+                </button>
+            @endforeach
+        </div>
+
+        <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" id="unit-grid">
             @foreach($units as $unit)
-                <article class="group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-md shadow-slate-200/60 backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/15">
+                <article data-category="{{ $unit->category }}" class="unit-card group flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white/95 p-5 shadow-md shadow-slate-200/60 backdrop-blur transition duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/15">
                     <div>
                         @if($unit->image)
                             <img src="{{ asset('storage/' . $unit->image) }}" alt="{{ $unit->name }}" class="mb-4 h-44 w-full rounded-xl object-cover" loading="lazy">
@@ -387,4 +402,20 @@
         </div>
     </section>
 </div>
+
+<script>
+    document.querySelectorAll('.unit-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
+            document.querySelectorAll('.unit-filter-btn').forEach((b) => {
+                b.className = 'unit-filter-btn rounded-full px-4 py-2 text-xs font-bold transition border border-slate-200 bg-white text-slate-700 hover:border-indigo-300 hover:text-indigo-600';
+            });
+            btn.className = 'unit-filter-btn rounded-full px-4 py-2 text-xs font-bold transition bg-indigo-600 text-white shadow-sm shadow-indigo-500/25';
+
+            document.querySelectorAll('.unit-card').forEach((card) => {
+                card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+            });
+        });
+    });
+</script>
 @endsection
